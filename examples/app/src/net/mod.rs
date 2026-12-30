@@ -1,8 +1,6 @@
 //! Networking with `embassy-net`, in place of the SDK's lwIP. Station mode only.
 
-mod abi;
-mod glue;
-mod link;
+use esp8266_tiny_sdk::net::{abi, glue, link};
 
 use core::net::Ipv4Addr;
 use core::task::Context;

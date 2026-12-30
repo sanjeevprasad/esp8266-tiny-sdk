@@ -108,7 +108,7 @@ too old to read the debug information.
 
 ## Layout
 
-- `src/` reusable non-Embassy `esp8266-tiny-sdk` library
+- `core/src/` reusable non-Embassy `esp8266-tiny-sdk` library
 - `examples/app/` demo firmware application and Embassy integration
 - `esp8266-tiny-sdk-build/` host-side linker build helper
 - `boot/` bootloader
@@ -122,7 +122,7 @@ Rust code in flash, math routines taken from ROM, and the library list.
 
 ## Features
 
-`full` enables all reusable non-Embassy modules and is enabled by default. Individual features are `bigflash`, `gpio`, `log`, `rt`, `slot`, and `wifi`. The root `rt` feature provides low-level atomics and critical sections; `examples/app` contains Embassy-based networking, executor, and time integration.
+`full` enables all reusable non-Embassy modules and is enabled by default. Individual features are `bigflash`, `gpio`, `log`, `net`, `rt`, `slot`, and `wifi`. The root `net` feature provides SDK network support, and `rt` provides low-level atomics and critical sections; `examples/app` contains the Embassy driver, executor, and time integration.
 
 ## Limits
 

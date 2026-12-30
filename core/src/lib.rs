@@ -11,6 +11,8 @@ pub mod log;
 pub mod bigflash;
 #[cfg(feature = "gpio")]
 pub mod gpio;
+#[cfg(feature = "net")]
+pub mod net;
 #[cfg(feature = "rt")]
 pub mod rt;
 #[cfg(feature = "slot")]

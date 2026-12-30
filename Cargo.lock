@@ -291,6 +291,7 @@ dependencies = [
  "critical-section",
  "esp8266-bootloader",
  "esp8266-sys",
+ "heapless",
 ]
 
 [[package]]

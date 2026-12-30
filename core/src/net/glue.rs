@@ -236,7 +236,7 @@ extern "C" fn pbuf_ref(pbuf: *mut Pbuf) {
 
 /// Drops one reference to each buffer of the chain, freeing those with none left.
 #[unsafe(no_mangle)]
-pub(super) extern "C" fn pbuf_free(mut pbuf: *mut Pbuf) -> u8 {
+pub extern "C" fn pbuf_free(mut pbuf: *mut Pbuf) -> u8 {
     let mut freed = 0;
     // SAFETY: the caller owns a reference to every buffer reached here.
     while let Some(current) = unsafe { pbuf.as_mut() } {

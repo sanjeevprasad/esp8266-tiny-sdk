@@ -12,7 +12,7 @@ use super::abi::{self, Netif, Pbuf};
 pub const FRAME: usize = 1514;
 /// Received frames waiting for the stack. They are the driver's own buffers, so
 /// holding many would starve it.
-const RECEIVE_QUEUE: usize = 4;
+pub const RECEIVE_QUEUE: usize = 4;
 const TRANSMIT_SLOTS: usize = 2;
 
 pub struct Link {

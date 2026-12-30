@@ -3,24 +3,25 @@ members = ["boot", "esp8266-sys", "esp8266-bootloader", "examples/app"]
 exclude = ["esp8266-tiny-sdk-build"]
 
 [package]
-version = "0.1.0"
-edition = "2024"
+name         = "esp8266-tiny-sdk"
+version      = "0.1.0"
+edition      = "2024"
 description  = "Reusable no_std Rust components for ESP8266: GPIO, logging, runtime, Wi-Fi, and OTA updates."
+license      = "MIT"
+readme       = "README.md"
 exclude      = ["examples", "esp8266-tiny-sdk-build"]
 
 [lib]
 name = "esp8266_tiny_sdk"
-path = "src/lib.rs"
-name = "app"
-test = false
-bench = false
+path = "core/src/lib.rs"
 
 [features]
 default = ["full"]
-full = ["bigflash", "gpio", "log", "rt", "slot", "wifi"]
+full = ["bigflash", "gpio", "log", "net", "rt", "slot", "wifi"]
 bigflash = ["dep:rboot"]
 gpio = ["dep:esp8266-sys"]
 log = ["dep:esp8266-sys"]
+net = ["dep:critical-section", "dep:esp8266-sys", "dep:heapless"]
 rt = ["dep:critical-section"]
 slot = ["log", "dep:esp8266-sys", "dep:rboot"]
 wifi = ["dep:esp8266-sys"]
@@ -29,10 +30,11 @@ wifi = ["dep:esp8266-sys"]
 esp8266-sys = { path = "esp8266-sys", optional = true }
 rboot = { package = "esp8266-bootloader", path = "esp8266-bootloader", optional = true }
 critical-section = { version = "1.2", features = ["restore-state-u32"], optional = true }
+heapless = { version = "0.9", optional = true }
 
 [profile.release]
-panic = "abort"
-opt-level = "s"
+panic         = "abort"
+opt-level     = "s"
 codegen-units = 1
 # The linker script picks flash or IRAM by object file name. After changing
 # this, test on a board.
