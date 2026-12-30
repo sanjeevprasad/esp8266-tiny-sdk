@@ -3,45 +3,45 @@ members = ["boot", "esp8266-sys", "esp8266-bootloader", "examples/app"]
 exclude = ["esp8266-tiny-sdk-build"]
 
 [package]
-name         = "esp8266-tiny-sdk"
-version      = "0.1.0"
-edition      = "2024"
-description  = "Reusable no_std Rust components for ESP8266: GPIO, logging, runtime, Wi-Fi, and OTA updates."
-license      = "MIT"
-readme       = "README.md"
-exclude      = ["examples", "esp8266-tiny-sdk-build"]
+name        = "esp8266-tiny-sdk"
+version     = "0.1.0"
+edition     = "2024"
+description = "Reusable no_std Rust components for ESP8266: GPIO, logging, runtime, Wi-Fi, and OTA updates."
+license     = "MIT"
+readme      = "README.md"
+exclude     = ["examples", "esp8266-tiny-sdk-build"]
 
 [lib]
 name = "esp8266_tiny_sdk"
 path = "core/src/lib.rs"
 
 [features]
-default = ["full"]
-full = ["bigflash", "gpio", "log", "net", "rt", "slot", "wifi"]
-bigflash = ["dep:rboot"]
-gpio = ["dep:esp8266-sys"]
-log = ["dep:esp8266-sys"]
-net = ["dep:critical-section", "dep:esp8266-sys", "dep:heapless"]
-rt = ["dep:critical-section"]
-slot = ["log", "dep:esp8266-sys", "dep:rboot"]
-wifi = ["dep:esp8266-sys"]
-embassy = ["embassy-net", "embassy-executor", "embassy-time"]
-embassy-net = ["net", "dep:embassy-net", "dep:embassy-net-driver"]
+default          = ["full"]
+full             = ["bigflash", "gpio", "log", "net", "rt", "slot", "wifi"]
+bigflash         = ["dep:rboot"]
+gpio             = ["dep:esp8266-sys"]
+log              = ["dep:esp8266-sys"]
+net              = ["dep:critical-section", "dep:esp8266-sys", "dep:heapless"]
+rt               = ["dep:critical-section"]
+slot             = ["log", "dep:esp8266-sys", "dep:rboot"]
+wifi             = ["dep:esp8266-sys"]
+embassy          = ["embassy-net", "embassy-executor", "embassy-time"]
+embassy-net      = ["net", "dep:embassy-net", "dep:embassy-net-driver"]
 embassy-executor = ["embassy-time", "log", "dep:embassy-executor", "dep:portable-atomic", "dep:static_cell"]
-embassy-time = ["rt", "dep:esp8266-sys", "dep:embassy-time-driver", "dep:embassy-time-queue-utils"]
+embassy-time     = ["rt", "dep:esp8266-sys", "dep:embassy-time-driver", "dep:embassy-time-queue-utils"]
 
 [dependencies]
-esp8266-sys = { path = "esp8266-sys", optional = true }
-rboot = { package = "esp8266-bootloader", path = "esp8266-bootloader", optional = true }
-critical-section = { version = "1.2", features = ["restore-state-u32"], optional = true }
-heapless = { version = "0.9", optional = true }
-embassy-executor = { version = "0.10", optional = true }
-embassy-net = { version = "0.9", features = ["proto-ipv4", "medium-ethernet", "tcp", "udp", "dhcpv4", "dns", "auto-icmp-echo-reply"], optional = true }
-embassy-net-driver = { version = "0.2", optional = true }
-embassy-time-driver = { version = "0.2", optional = true }
+esp8266-sys              = { path = "esp8266-sys", optional = true }
+rboot                    = { package = "esp8266-bootloader", path = "esp8266-bootloader", optional = true }
+critical-section         = { version = "1.2", features = ["restore-state-u32"], optional = true }
+heapless                 = { version = "0.9", optional = true }
+embassy-executor         = { version = "0.10", optional = true }
+embassy-net              = { version = "0.9", features = ["proto-ipv4", "medium-ethernet", "tcp", "udp", "dhcpv4", "dns", "auto-icmp-echo-reply"], optional = true }
+embassy-net-driver       = { version = "0.2", optional = true }
+embassy-time-driver      = { version = "0.2", optional = true }
 embassy-time-queue-utils = { version = "0.3", optional = true }
-portable-atomic = { version = "1", features = ["critical-section"], optional = true }
-static_cell = { version = "2", optional = true }
+portable-atomic          = { version = "1", features = ["critical-section"], optional = true }
+static_cell              = { version = "2", optional = true }
 
 [profile.release]
 panic         = "abort"
