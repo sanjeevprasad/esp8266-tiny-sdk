@@ -108,7 +108,9 @@ too old to read the debug information.
 
 ## Layout
 
-- `src/` the application, runtime and network bridge
+- `src/` reusable non-Embassy `esp8266-tiny-sdk` library
+- `examples/app/` demo firmware application and Embassy integration
+- `esp8266-tiny-sdk-build/` host-side linker build helper
 - `boot/` bootloader
 - `esp8266-bootloader/` config, image checks and updater, shared by both (MIT, see `esp8266-bootloader/LICENSE`)
 - `esp8266-sys/src` hand-written SDK declarations
@@ -117,6 +119,10 @@ too old to read the debug information.
 
 `vendor/ld/eagle.app.v6.ld` differs from Espressif's: entry point, slot address,
 Rust code in flash, math routines taken from ROM, and the library list.
+
+## Features
+
+`full` enables all reusable non-Embassy modules and is enabled by default. Individual features are `bigflash`, `gpio`, `log`, `slot`, and `wifi`. The `examples/app` crate contains the Embassy-based networking and runtime integration and declares its Embassy dependencies directly.
 
 ## Limits
 

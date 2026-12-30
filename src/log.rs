@@ -22,6 +22,7 @@ impl fmt::Write for Uart {
     }
 }
 
+#[macro_export]
 macro_rules! print {
     ($($arg:tt)*) => {{
         use core::fmt::Write as _;
@@ -30,6 +31,7 @@ macro_rules! print {
     }};
 }
 
+#[macro_export]
 macro_rules! println {
     ($($arg:tt)*) => {{
         use core::fmt::Write as _;

@@ -12,24 +12,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "app"
-version = "0.1.0"
-dependencies = [
- "critical-section",
- "embassy-executor",
- "embassy-net",
- "embassy-net-driver",
- "embassy-time",
- "embassy-time-driver",
- "embassy-time-queue-utils",
- "esp8266-bootloader",
- "esp8266-sys",
- "heapless",
- "portable-atomic",
- "static_cell",
-]
-
-[[package]]
 name = "bitflags"
 version = "1.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -280,7 +262,38 @@ name = "esp8266-bootloader"
 version = "0.1.0"
 
 [[package]]
+name = "esp8266-demo"
+version = "0.1.0"
+dependencies = [
+ "critical-section",
+ "embassy-executor",
+ "embassy-net",
+ "embassy-net-driver",
+ "embassy-time",
+ "embassy-time-driver",
+ "embassy-time-queue-utils",
+ "esp8266-sys",
+ "esp8266-tiny-sdk",
+ "esp8266-tiny-sdk-build",
+ "heapless",
+ "portable-atomic",
+ "static_cell",
+]
+
+[[package]]
 name = "esp8266-sys"
+version = "0.1.0"
+
+[[package]]
+name = "esp8266-tiny-sdk"
+version = "0.1.0"
+dependencies = [
+ "esp8266-bootloader",
+ "esp8266-sys",
+]
+
+[[package]]
+name = "esp8266-tiny-sdk-build"
 version = "0.1.0"
 
 [[package]]

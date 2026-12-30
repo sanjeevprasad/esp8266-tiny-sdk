@@ -1,4 +1,4 @@
-/target
+target/
 
 # Built images and local settings. Never commit WiFi credentials.
 *.bin

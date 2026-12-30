@@ -1,0 +1,28 @@
+[package]
+name = "esp8266-demo"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "app"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+esp8266-tiny-sdk = { path = "../.." }
+esp8266-sys = { path = "../../esp8266-sys" }
+critical-section = { version = "1.2", features = ["restore-state-u32"] }
+embassy-executor = "0.10"
+embassy-net = { version = "0.9", features = ["proto-ipv4", "medium-ethernet", "tcp", "udp", "dhcpv4", "dns", "auto-icmp-echo-reply"] }
+embassy-net-driver = "0.2"
+embassy-time = "0.5"
+embassy-time-driver = "0.2"
+embassy-time-queue-utils = "0.3"
+heapless = "0.9"
+portable-atomic = { version = "1", features = ["critical-section"] }
+static_cell = "2"
+
+[build-dependencies]
+esp8266-tiny-sdk-build = { path = "../../esp8266-tiny-sdk-build" }

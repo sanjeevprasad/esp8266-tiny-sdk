@@ -1,0 +1,9 @@
+[package]
+name = "esp8266-tiny-sdk-build"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Host-side build helpers for ESP8266 firmware crates."
+
+[lib]
+path = "src/lib.rs"

@@ -6,5 +6,6 @@ fn main() {
     };
     println!("cargo::rustc-link-search=native={root}/vendor/lib");
     println!("cargo::rustc-link-search=native={root}/vendor/ld");
+    println!("cargo::metadata=vendor_dir={root}/vendor");
     println!("cargo::rerun-if-changed=vendor");
 }
