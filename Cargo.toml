@@ -9,21 +9,34 @@ edition     = "2024"
 description = "Reusable no_std Rust components for ESP8266: GPIO, logging, runtime, Wi-Fi, and OTA updates."
 license     = "MIT"
 readme      = "README.md"
-exclude     = ["examples", "esp8266-tiny-sdk-build"]
+repository  = "https://github.com/sanjeevprasad/esp8266-tiny-sdk"
+documentation = "https://docs.rs/esp8266-tiny-sdk"
+keywords    = ["esp8266", "no-std", "embedded", "embassy"]
+categories  = ["embedded", "no-std"]
+exclude     = [
+    "examples",
+    "esp8266-tiny-sdk-build",
+    ".cargo",
+    "build.sh",
+    "flash.sh",
+    "test.sh",
+    "rust-toolchain.toml",
+    "xtensa-esp8266.json",
+]
 
 [lib]
 name = "esp8266_tiny_sdk"
 path = "core/src/lib.rs"
 
 [features]
-default          = ["full"]
+default          = ["bigflash", "gpio", "log", "slot", "wifi"]
 full             = ["bigflash", "gpio", "log", "net", "rt", "slot", "wifi"]
-bigflash         = ["dep:rboot"]
+bigflash         = ["dep:esp8266-bootloader"]
 gpio             = ["dep:esp8266-sys"]
 log              = ["dep:esp8266-sys"]
-net              = ["dep:critical-section", "dep:esp8266-sys", "dep:heapless"]
+net              = ["rt", "dep:critical-section", "dep:esp8266-sys", "dep:heapless"]
 rt               = ["dep:critical-section"]
-slot             = ["log", "dep:esp8266-sys", "dep:rboot"]
+slot             = ["log", "dep:esp8266-sys", "dep:esp8266-bootloader"]
 wifi             = ["dep:esp8266-sys"]
 embassy          = ["embassy-net", "embassy-executor", "embassy-time"]
 embassy-net      = ["net", "dep:embassy-net", "dep:embassy-net-driver"]
@@ -31,8 +44,8 @@ embassy-executor = ["embassy-time", "log", "dep:embassy-executor", "dep:portable
 embassy-time     = ["rt", "dep:esp8266-sys", "dep:embassy-time-driver", "dep:embassy-time-queue-utils"]
 
 [dependencies]
-esp8266-sys              = { path = "esp8266-sys", optional = true }
-rboot                    = { package = "esp8266-bootloader", path = "esp8266-bootloader", optional = true }
+esp8266-sys              = { path = "esp8266-sys", version = "0.1.0", optional = true }
+esp8266-bootloader = { path = "esp8266-bootloader", version = "0.1.0", optional = true }
 critical-section         = { version = "1.2", features = ["restore-state-u32"], optional = true }
 heapless                 = { version = "0.9", optional = true }
 embassy-executor         = { version = "0.10", optional = true }

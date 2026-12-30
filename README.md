@@ -54,7 +54,7 @@ checks its segment addresses, XOR byte and a CRC32 of the whole image.
 
 An update goes like this:
 
-1. `rboot::update::Updater` writes the new image to the other slot, verifies it
+1. `esp8266_bootloader::update::Updater` writes the new image to the other slot, verifies it
    and asks for a trial boot. Restart.
 2. The bootloader starts that slot **once**.
 3. The app confirms itself once it has an IP address (at once if built without
@@ -122,7 +122,7 @@ Rust code in flash, math routines taken from ROM, and the library list.
 
 ## Features
 
-`full` enables all reusable non-Embassy modules and is enabled by default. Individual base features are `bigflash`, `gpio`, `log`, `net`, `rt`, `slot`, and `wifi`. Optional `embassy-net`, `embassy-executor`, and `embassy-time` features enable specific integrations, while the global `embassy` feature enables all three. The `examples/app` crate uses `features = ["embassy"]` and declares its direct Embassy dependencies.
+The default features are `bigflash`, `gpio`, `log`, `slot`, and `wifi`. `full` additionally enables `net` and `rt`. The `net`, `rt`, `full`, and `embassy-*` features require nightly Rust with `RUSTC_BOOTSTRAP=1` for Xtensa assembly. The global `embassy` feature enables `embassy-net`, `embassy-executor`, and `embassy-time`; `examples/app` uses it and declares its direct Embassy dependencies.
 
 ## Limits
 

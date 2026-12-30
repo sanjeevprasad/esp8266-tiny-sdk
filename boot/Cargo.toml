@@ -11,4 +11,4 @@ test = false
 bench = false
 
 [dependencies]
-rboot = { package = "esp8266-bootloader", path = "../esp8266-bootloader" }
+esp8266-bootloader = { path = "../esp8266-bootloader", version = "0.1.0" }

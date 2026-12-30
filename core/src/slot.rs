@@ -1,10 +1,10 @@
 //! The application's side of the bootloader: flash access, and confirming or
 //! rolling back firmware that is on trial.
 
+use esp8266_bootloader::config::Config;
+use esp8266_bootloader::rtc::RtcData;
+use esp8266_bootloader::{Flash, FlashError, update};
 use esp8266_sys as sys;
-use rboot::config::Config;
-use rboot::rtc::RtcData;
-use rboot::{Flash, FlashError, update};
 
 /// How long new firmware has to prove itself before rolling back.
 const TRIAL_SECONDS: u32 = 60;

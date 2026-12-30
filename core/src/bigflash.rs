@@ -7,8 +7,8 @@
 
 use core::cell::UnsafeCell;
 
-use rboot::config::CONFIG_ADDRESS;
-use rboot::rtc::RTC_ADDRESS;
+use esp8266_bootloader::config::CONFIG_ADDRESS;
+use esp8266_bootloader::rtc::RTC_ADDRESS;
 
 unsafe extern "C" {
     fn SPIRead(address: u32, destination: *mut u32, bytes: u32) -> u32;

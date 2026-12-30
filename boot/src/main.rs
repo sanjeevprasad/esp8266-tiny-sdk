@@ -8,9 +8,9 @@
 
 use core::mem::transmute;
 
-use rboot::config::Config;
-use rboot::rtc::RtcData;
-use rboot::{Flash, FlashError, update};
+use esp8266_bootloader::config::Config;
+use esp8266_bootloader::rtc::RtcData;
+use esp8266_bootloader::{Flash, FlashError, update};
 
 /// Free for the second stage: the application only uses the first 32 KB of IRAM.
 const STAGE2_ADDRESS: usize = 0x4010_fc00;
