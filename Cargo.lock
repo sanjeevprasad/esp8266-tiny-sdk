@@ -265,18 +265,12 @@ version = "0.1.0"
 name = "esp8266-demo"
 version = "0.1.0"
 dependencies = [
- "critical-section",
  "embassy-executor",
  "embassy-net",
- "embassy-net-driver",
  "embassy-time",
- "embassy-time-driver",
- "embassy-time-queue-utils",
  "esp8266-sys",
  "esp8266-tiny-sdk",
  "esp8266-tiny-sdk-build",
- "heapless",
- "portable-atomic",
  "static_cell",
 ]
 
@@ -289,9 +283,16 @@ name = "esp8266-tiny-sdk"
 version = "0.1.0"
 dependencies = [
  "critical-section",
+ "embassy-executor",
+ "embassy-net",
+ "embassy-net-driver",
+ "embassy-time-driver",
+ "embassy-time-queue-utils",
  "esp8266-bootloader",
  "esp8266-sys",
  "heapless",
+ "portable-atomic",
+ "static_cell",
 ]
 
 [[package]]

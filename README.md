@@ -122,7 +122,7 @@ Rust code in flash, math routines taken from ROM, and the library list.
 
 ## Features
 
-`full` enables all reusable non-Embassy modules and is enabled by default. Individual features are `bigflash`, `gpio`, `log`, `net`, `rt`, `slot`, and `wifi`. The root `net` feature provides SDK network support, and `rt` provides low-level atomics and critical sections; `examples/app` contains the Embassy driver, executor, and time integration.
+`full` enables all reusable non-Embassy modules and is enabled by default. Individual base features are `bigflash`, `gpio`, `log`, `net`, `rt`, `slot`, and `wifi`. Optional `embassy-net`, `embassy-executor`, and `embassy-time` features enable specific integrations, while the global `embassy` feature enables all three. The `examples/app` crate uses `features = ["embassy"]` and declares its direct Embassy dependencies.
 
 ## Limits
 

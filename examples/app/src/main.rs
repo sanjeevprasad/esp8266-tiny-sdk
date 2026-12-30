@@ -4,16 +4,13 @@
 #[macro_use]
 extern crate esp8266_tiny_sdk;
 
-mod net;
-mod rt;
-
 use embassy_executor::{SpawnError, SpawnToken, Spawner};
 use embassy_net::tcp::TcpSocket;
 use embassy_net::{Stack, StackResources};
 use embassy_time::{Duration, Ticker};
 use esp8266_sys as sys;
 use esp8266_tiny_sdk::gpio::{self, Mode, Pin};
-use esp8266_tiny_sdk::{log, slot, wifi};
+use esp8266_tiny_sdk::{log, net, rt, slot, wifi};
 use static_cell::StaticCell;
 
 const SSID: Option<&str> = option_env!("WIFI_SSID");
