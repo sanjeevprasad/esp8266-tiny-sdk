@@ -288,6 +288,7 @@ version = "0.1.0"
 name = "esp8266-tiny-sdk"
 version = "0.1.0"
 dependencies = [
+ "critical-section",
  "esp8266-bootloader",
  "esp8266-sys",
 ]

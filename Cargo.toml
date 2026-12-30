@@ -5,7 +5,7 @@ exclude = ["esp8266-tiny-sdk-build"]
 [package]
 version = "0.1.0"
 edition = "2024"
-description  = "Reusable no_std Rust components for ESP8266: GPIO, logging, Wi-Fi, and OTA updates."
+description  = "Reusable no_std Rust components for ESP8266: GPIO, logging, runtime, Wi-Fi, and OTA updates."
 exclude      = ["examples", "esp8266-tiny-sdk-build"]
 
 [lib]
@@ -17,16 +17,18 @@ bench = false
 
 [features]
 default = ["full"]
-full = ["bigflash", "gpio", "log", "slot", "wifi"]
+full = ["bigflash", "gpio", "log", "rt", "slot", "wifi"]
 bigflash = ["dep:rboot"]
 gpio = ["dep:esp8266-sys"]
 log = ["dep:esp8266-sys"]
+rt = ["dep:critical-section"]
 slot = ["log", "dep:esp8266-sys", "dep:rboot"]
 wifi = ["dep:esp8266-sys"]
 
 [dependencies]
 esp8266-sys = { path = "esp8266-sys", optional = true }
 rboot = { package = "esp8266-bootloader", path = "esp8266-bootloader", optional = true }
+critical-section = { version = "1.2", features = ["restore-state-u32"], optional = true }
 
 [profile.release]
 panic = "abort"

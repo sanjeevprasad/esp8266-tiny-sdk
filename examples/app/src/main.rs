@@ -1,7 +1,5 @@
 #![no_std]
 #![no_main]
-// The critical section needs two Xtensa instructions.
-#![feature(asm_experimental_arch)]
 
 #[macro_use]
 extern crate esp8266_tiny_sdk;
