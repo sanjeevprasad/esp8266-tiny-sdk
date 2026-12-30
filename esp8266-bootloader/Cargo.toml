@@ -1,0 +1,8 @@
+[package]
+name = "esp8266-bootloader"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "rBoot compatible boot config, image checks, trial boot and updater"
+
+[dependencies]

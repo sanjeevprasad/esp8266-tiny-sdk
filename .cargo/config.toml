@@ -1,0 +1,7 @@
+[build]
+target = "xtensa-esp8266.json"
+
+# These need RUSTC_BOOTSTRAP=1 in the environment; build.sh sets it.
+[unstable]
+build-std = ["core"]
+json-target-spec = true

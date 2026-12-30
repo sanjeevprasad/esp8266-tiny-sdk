@@ -1,0 +1,11 @@
+/target
+
+# Built images and local settings. Never commit WiFi credentials.
+*.bin
+!esp8266-sys/vendor/bin/*.bin
+*.elf
+*.map
+.env
+
+*.rs.bk
+*.swp

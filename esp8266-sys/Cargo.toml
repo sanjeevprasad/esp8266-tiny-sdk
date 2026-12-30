@@ -1,0 +1,8 @@
+[package]
+name = "esp8266-sys"
+version = "0.1.0"
+edition = "2024"
+links = "esp8266_nonos_sdk"
+description = "Hand-written bindings to the parts of the ESP8266 NONOS SDK this project uses"
+
+[dependencies]
